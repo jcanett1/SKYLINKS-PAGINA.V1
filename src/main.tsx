@@ -35,7 +35,10 @@ function ScrollToHash() {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Router>
+    {/* basename = base de Vite: '/' en skylinks.com.mx y
+        '/SKYLINKS-PAGINA.V1/' en GitHub Pages. Sin esto, en Pages
+        ninguna ruta coincide y la página queda en blanco. */}
+    <Router basename={import.meta.env.BASE_URL}>
       <CartProvider>
         <ScrollToHash />
         <Routes>
