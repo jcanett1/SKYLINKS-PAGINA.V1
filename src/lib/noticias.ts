@@ -1,4 +1,6 @@
-// NOTICIAS TECNOLÓGICAS — Skylinks v1
+// NOTICIAS TECNOLÓGICAS — Skylinks v1.1 (con imágenes)
+// v1.1: cada noticia lleva imagen_url (ilustrativa, verificada con HEAD 200 el 1 dic 2026).
+// Si una noticia no tiene imagen, la tarjeta muestra el degradado con su icono.
 // Fuente de datos: Supabase (tabla noticias_tecnologicas) con respaldo local.
 // Si Supabase no responde o la tabla aún no existe, la página usa NOTICIAS_SEMILLA.
 // Así la sección funciona desde el primer build en Bolt, sin esperar el SQL.
@@ -32,6 +34,7 @@ export interface Noticia {
   fecha_publicacion: string; // YYYY-MM-DD
   urgente: boolean;
   publicado: boolean;
+  imagen_url?: string | null;
 }
 
 // Semilla = las 5 noticias del 1 dic 2026, ya verificadas con su fuente.
@@ -52,6 +55,7 @@ export const NOTICIAS_SEMILLA: Noticia[] = [
     fecha_publicacion: '2026-12-01',
     urgente: true,
     publicado: true,
+    imagen_url: 'https://cfadc.org/wp-content/uploads/2021/04/Artificial-Intelligence.png',
   },
   {
     id: 'aws-quick-ofimatica-ia-2026-12-01',
@@ -67,6 +71,7 @@ export const NOTICIAS_SEMILLA: Noticia[] = [
     fecha_publicacion: '2026-12-01',
     urgente: false,
     publicado: true,
+    imagen_url: 'https://d2csxpduxe849s.cloudfront.net/media/469BA343-4BDA-4DA8-82EFE0F61A0F858A/F2B14AF3-9ED6-4F06-BE8B3E11F1D29811/webimage-4CD2CC30-5199-4826-9579B856400789C7.jpg',
   },
   {
     id: 'nvidia-gtc-2026-12-01',
@@ -83,6 +88,7 @@ export const NOTICIAS_SEMILLA: Noticia[] = [
     fecha_publicacion: '2026-12-01',
     urgente: false,
     publicado: true,
+    imagen_url: 'https://www.cudocompute.com/wp-content/uploads/2026/04/nvidia-gpus-1.jpg',
   },
   {
     id: 'claude-ataque-cuantico-teorico-2026-12-01',
@@ -99,6 +105,7 @@ export const NOTICIAS_SEMILLA: Noticia[] = [
     fecha_publicacion: '2026-12-01',
     urgente: false,
     publicado: true,
+    imagen_url: 'https://passwordgens.online/blog/post-quantum-cryptography.png',
   },
   {
     id: 'ciberataques-mexico-30-porciento-2026-12-01',
@@ -115,6 +122,7 @@ export const NOTICIAS_SEMILLA: Noticia[] = [
     fecha_publicacion: '2026-12-01',
     urgente: true,
     publicado: true,
+    imagen_url: 'https://hacknjill.com/wp-content/uploads/2024/06/cybersecurity_threats_and_solutions.jpg',
   },
 ];
 
