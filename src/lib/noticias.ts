@@ -1,4 +1,8 @@
-// NOTICIAS TECNOLÓGICAS — Skylinks v1.2 (10 noticias, con imágenes)
+// NOTICIAS TECNOLÓGICAS — Skylinks v1.3 (automático por JSON en GitHub)
+// v1.3: la fuente viva es public/noticias.json en el repo SKYLINKS-PAGINA.V1.
+// El cron diario actualiza ese JSON en GitHub y la página lo lee al cargar,
+// sin republicar en Bolt y sin tocar Supabase. Supabase y la semilla quedan
+// como respaldo y se fusionan sin duplicar por slug.
 // v1.1: cada noticia lleva imagen_url (ilustrativa, verificada con HEAD 200 el 1 dic 2026).
 // Si una noticia no tiene imagen, la tarjeta muestra el degradado con su icono.
 // Fuente de datos: Supabase (tabla noticias_tecnologicas) con respaldo local.
@@ -220,7 +224,29 @@ export function formatearFecha(fecha: string): string {
   });
 }
 
+export const NOTICIAS_JSON_URL =
+  'https://raw.githubusercontent.com/jcanett1/SKYLINKS-PAGINA.V1/main/public/noticias.json';
+
+async function obtenerNoticiasJson(): Promise<Noticia[]> {
+  try {
+    const res = await fetch(NOTICIAS_JSON_URL, { cache: 'no-store' });
+    if (!res.ok) return [];
+    const data = (await res.json()) as Noticia[];
+    if (!Array.isArray(data)) return [];
+    return data.filter((n) => n && n.publicado && n.slug && n.titulo);
+  } catch (e) {
+    console.warn('Noticias: no se pudo leer noticias.json, uso respaldo.', e);
+    return [];
+  }
+}
+
 export async function obtenerNoticias(): Promise<Noticia[]> {
+  const porSlug = new Map<string, Noticia>();
+  // 1) Semilla local (respaldo)
+  for (const n of NOTICIAS_SEMILLA) porSlug.set(n.slug, n);
+  // 2) JSON automático en GitHub (fuente viva del cron diario)
+  for (const n of await obtenerNoticiasJson()) porSlug.set(n.slug, n);
+  // 3) Supabase (publicaciones manuales de Julio) manda sobre las anteriores
   if (isSupabaseConfigured && supabase) {
     try {
       const { data, error } = await supabase
@@ -229,14 +255,14 @@ export async function obtenerNoticias(): Promise<Noticia[]> {
         .eq('publicado', true)
         .order('urgente', { ascending: false })
         .order('fecha_publicacion', { ascending: false });
-      if (!error && data && data.length > 0) {
-        return data as Noticia[];
+      if (!error && data) {
+        for (const n of data as Noticia[]) porSlug.set(n.slug, n);
       }
     } catch (e) {
-      console.warn('Noticias: Supabase no respondió, uso semilla local.', e);
+      console.warn('Noticias: Supabase no respondió, uso JSON + semilla.', e);
     }
   }
-  return [...NOTICIAS_SEMILLA].sort((a, b) => {
+  return [...porSlug.values()].sort((a, b) => {
     if (a.urgente !== b.urgente) return a.urgente ? -1 : 1;
     return b.fecha_publicacion.localeCompare(a.fecha_publicacion);
   });
