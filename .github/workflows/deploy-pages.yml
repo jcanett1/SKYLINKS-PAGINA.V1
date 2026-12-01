@@ -1,0 +1,53 @@
+# Construye el sitio Vite y lo publica en GitHub Pages.
+# Se dispara con cada push a main. Usa `npm ci` (versiones exactas del
+# package-lock.json): con `npm install` el build falla por deriva de
+# @phosphor-icons/react. El base '/SKYLINKS-PAGINA.V1/' solo aplica a
+# este build de Pages; el build de skylinks.com.mx (Bolt/Netlify) sigue
+# con base '/' y no se toca. El 404.html es copia de index.html para que
+# las rutas del React Router (ej. /noticias-tecnologicas) carguen al
+# entrar directo o refrescar.
+name: Deploy a GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install (versiones exactas del lockfile)
+        run: npm ci
+      - name: Build para GitHub Pages
+        run: npm run build -- --base=/SKYLINKS-PAGINA.V1/
+      - name: Fallback SPA para rutas directas
+        run: cp dist/index.html dist/404.html
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
