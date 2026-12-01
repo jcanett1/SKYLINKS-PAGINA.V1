@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { TbDeviceCctv } from 'react-icons/tb';
 import { FaBell, FaServer, FaNetworkWired, FaWifi, FaHome } from 'react-icons/fa';
-import { Bot, Shield, ShoppingBag, TrendingUp, Menu, X } from 'lucide-react';
+import { Bot, Shield, ShoppingBag, TrendingUp, Menu, X, Newspaper } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import LogoImage from './LogoImage';
 import { getExchangeRate } from '../lib/syscomApi';
@@ -16,6 +16,7 @@ const links = [
   { to: '/redes-wifi', icon: <FaWifi />, label: 'WiFi' },
   { to: '/cyber-security', icon: <Shield className="w-4 h-4" />, label: 'Ciberseguridad' },
   { to: '/automatizaciones-ia', icon: <Bot className="w-4 h-4" />, label: 'IA' },
+  { to: '/noticias-tecnologicas', icon: <Newspaper className="w-4 h-4" />, label: 'Noticias' },
 ];
 
 export default function Navbar() {

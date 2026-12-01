@@ -13,6 +13,8 @@ import CyberSecurity from './pages/CyberSecurity';
 import AutomatizacionesIA from './pages/AutomatizacionesIA';
 import PagoExitoso from './pages/PagoExitoso';
 import PagoCancelado from './pages/PagoCancelado';
+import NoticiasTecnologicas from './pages/NoticiasTecnologicas';
+import NoticiaDetalle from './pages/NoticiaDetalle';
 import { CartProvider } from './context/CartContext';
 import CartSidebar from './components/CartSidebar';
 
@@ -46,6 +48,8 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/redes-wifi" element={<RedesWifi />} />
           <Route path="/cyber-security" element={<CyberSecurity />} />
           <Route path="/automatizaciones-ia" element={<AutomatizacionesIA />} />
+          <Route path="/noticias-tecnologicas" element={<NoticiasTecnologicas />} />
+          <Route path="/noticias-tecnologicas/:slug" element={<NoticiaDetalle />} />
           <Route path="/pago-exitoso" element={<PagoExitoso />} />
           <Route path="/pago-cancelado" element={<PagoCancelado />} />
         </Routes>
