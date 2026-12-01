@@ -1,4 +1,4 @@
-// NOTICIAS TECNOLÓGICAS — Skylinks v1
+// NOTICIAS TECNOLÓGICAS — Skylinks v1.1 (con imágenes)
 // Ruta: /noticias-tecnologicas
 // Lista con filtros por categoría, buscador, etiqueta URGENTE y detalle al tocar una tarjeta.
 // Lee de Supabase (tabla noticias_tecnologicas) y si aún no hay tabla, usa la semilla local.
@@ -41,18 +41,42 @@ function TarjetaNoticia({ noticia, destacada }: { noticia: Noticia; destacada?: 
   return (
     <Link
       to={`/noticias-tecnologicas/${noticia.slug}`}
-      className={`group block h-full rounded-2xl border bg-surface p-6 md:p-7 transition-all duration-300 hover:-translate-y-1 ${
+      className={`group block h-full overflow-hidden rounded-2xl border bg-surface transition-all duration-300 hover:-translate-y-1 ${
         destacada
           ? 'border-amber/50 hover:border-amber'
           : 'border-white/10 hover:border-cyan/40'
       }`}
     >
+      {noticia.imagen_url ? (
+        <div className="relative aspect-[16/9] overflow-hidden bg-black">
+          <img
+            src={noticia.imagen_url}
+            alt={noticia.titulo}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            onError={(e) => {
+              (e.currentTarget.parentElement as HTMLElement).style.display = 'none';
+            }}
+          />
+          {noticia.urgente && (
+            <span className="absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-amber px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-black">
+              <Zap className="w-3.5 h-3.5" />
+              Urgente
+            </span>
+          )}
+        </div>
+      ) : (
+        <div className="relative aspect-[16/9] bg-gradient-to-br from-cyan/20 via-surface to-black grid place-items-center">
+          <Icono className="w-10 h-10 text-cyan/60" />
+        </div>
+      )}
+      <div className="p-6 md:p-7">
       <div className="flex items-start justify-between gap-3 mb-4">
         <span className="inline-flex items-center gap-2 rounded-full border border-cyan/30 bg-cyan/10 px-3 py-1 text-[11px] font-mono uppercase tracking-wider text-cyan">
           <Icono className="w-3.5 h-3.5" />
           {noticia.categoria}
         </span>
-        {noticia.urgente && (
+        {noticia.urgente && !noticia.imagen_url && (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-black">
             <Zap className="w-3.5 h-3.5" />
             Urgente
@@ -74,6 +98,7 @@ function TarjetaNoticia({ noticia, destacada }: { noticia: Noticia; destacada?: 
         </span>
       </div>
       <p className="mt-3 text-[11px] font-mono text-zinc-600">Fuente: {noticia.fuente_nombre}</p>
+      </div>
     </Link>
   );
 }

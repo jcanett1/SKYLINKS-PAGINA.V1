@@ -1,4 +1,4 @@
-// NOTICIA DETALLE — Skylinks v1
+// NOTICIA DETALLE — Skylinks v1.1 (con imagen)
 // Ruta: /noticias-tecnologicas/:slug
 
 import { useEffect, useState } from 'react';
@@ -108,6 +108,16 @@ export default function NoticiaDetalle() {
               {formatearFecha(noticia.fecha_publicacion)}
             </span>
           </div>
+
+          {noticia.imagen_url && (
+            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/10 bg-black mb-8">
+              <img
+                src={noticia.imagen_url}
+                alt={noticia.titulo}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
 
           <h1 className="font-display font-black tracking-tight text-white leading-[1.05] text-3xl sm:text-4xl lg:text-5xl mb-6">
             {noticia.titulo}
