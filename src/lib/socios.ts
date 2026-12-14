@@ -64,19 +64,19 @@ export const FILTROS_GALERIA: Array<'Todos' | CategoriaTrabajo> = [
 
 export const GALERIA_EL_ARBOLITO: FotoTrabajo[] = [
   {
-    src: '/socios/el-arbolito/iluminacion-nave-industrial.jpg',
+    src: '/socios/el-arbolito/iluminaria.jpg',
     titulo: 'Iluminación y techo de nave industrial',
     categoria: 'Iluminación',
     alt: 'Nave industrial con techo metálico, luminarias y canalización eléctrica',
   },
   {
-    src: '/socios/el-arbolito/instalacion-luminarias.jpg',
+    src: '/socios/el-arbolito/shared%20image%20(27).jpg',
     titulo: 'Instalación de luminarias y canalización',
     categoria: 'Iluminación',
     alt: 'Trabajador en andamio instalando luminarias y canalización en un techo metálico',
   },
   {
-    src: '/socios/el-arbolito/pintura-restauracion-puerta.jpg',
+    src: '/socios/el-arbolito/restarar%20puerta.jpg',
     titulo: 'Pintura y restauración de puerta metálica',
     categoria: 'Pintura y restauración',
     alt: 'Trabajador pintando con pistola una puerta metálica para revivir su estado',
