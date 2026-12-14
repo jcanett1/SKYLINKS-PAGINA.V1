@@ -3,6 +3,8 @@
 // se suma una entrada a SOCIOS y su página; el directorio lo muestra solo.
 
 export type CategoriaTrabajo =
+  | 'Iluminación'
+  | 'Pintura y restauración'
   | 'Herrería'
   | 'Puertas'
   | 'Techos e infraestructura'
@@ -41,10 +43,10 @@ export const SOCIOS: Socio[] = [
     nombre: 'Taller El Arbolito',
     giro: 'Electricidad · Herrería · Infraestructura · Construcción',
     descripcion:
-      'Trabajos eléctricos, herrería a la medida, diseño de infraestructura y construcción para casas y negocios: puertas, techos, pérgolas, escaleras y estructuras metálicas.',
+      'Trabajos eléctricos y de iluminación, herrería a la medida, pintura y restauración de puertas y herrería, diseño de infraestructura y construcción para casas y negocios.',
     logo: '/socios/el-arbolito/logo-taller-el-arbolito.jpg',
     fotoPortada: '/socios/el-arbolito/terraza-techo-iluminacion.jpg',
-    servicios: ['Trabajos eléctricos', 'Herrería', 'Puertas y techos', 'Construcción'],
+    servicios: ['Trabajos eléctricos', 'Iluminación', 'Herrería', 'Pintura y restauración', 'Puertas y techos', 'Construcción'],
     zona: 'Guaymas y San Carlos, Sonora',
     ruta: '/nuestros-socios/el-arbolito',
   },
@@ -52,6 +54,8 @@ export const SOCIOS: Socio[] = [
 
 export const FILTROS_GALERIA: Array<'Todos' | CategoriaTrabajo> = [
   'Todos',
+  'Iluminación',
+  'Pintura y restauración',
   'Herrería',
   'Puertas',
   'Techos e infraestructura',
@@ -59,6 +63,24 @@ export const FILTROS_GALERIA: Array<'Todos' | CategoriaTrabajo> = [
 ];
 
 export const GALERIA_EL_ARBOLITO: FotoTrabajo[] = [
+  {
+    src: '/socios/el-arbolito/iluminacion-nave-industrial.jpg',
+    titulo: 'Iluminación y techo de nave industrial',
+    categoria: 'Iluminación',
+    alt: 'Nave industrial con techo metálico, luminarias y canalización eléctrica',
+  },
+  {
+    src: '/socios/el-arbolito/instalacion-luminarias.jpg',
+    titulo: 'Instalación de luminarias y canalización',
+    categoria: 'Iluminación',
+    alt: 'Trabajador en andamio instalando luminarias y canalización en un techo metálico',
+  },
+  {
+    src: '/socios/el-arbolito/pintura-restauracion-puerta.jpg',
+    titulo: 'Pintura y restauración de puerta metálica',
+    categoria: 'Pintura y restauración',
+    alt: 'Trabajador pintando con pistola una puerta metálica para revivir su estado',
+  },
   {
     src: '/socios/el-arbolito/terraza-techo-iluminacion.jpg',
     titulo: 'Techo de terraza con iluminación',

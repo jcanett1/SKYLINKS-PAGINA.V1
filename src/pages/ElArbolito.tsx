@@ -10,6 +10,8 @@ import {
   Building2,
   DoorOpen,
   Hammer,
+  Lightbulb,
+  PaintRoller,
   MapPin,
   MessageCircle,
   X,
@@ -30,6 +32,18 @@ const SERVICIOS = [
     titulo: 'Trabajos eléctricos',
     descripcion:
       'Instalaciones eléctricas, iluminación, tableros, contactos y corrección de fallas para casas y negocios.',
+  },
+  {
+    icono: Lightbulb,
+    titulo: 'Iluminación y luminarias',
+    descripcion:
+      'Instalación de luminarias para casas, negocios y naves industriales: iluminación interior y exterior, canalización y adecuación de techos altos con andamio.',
+  },
+  {
+    icono: PaintRoller,
+    titulo: 'Pintura y restauración de herrería',
+    descripcion:
+      'Revivimos el estado de tus puertas y de cualquier herrería con pintura: preparación de la superficie, pintura con pistola y acabado como nuevo, sin cambiar la puerta.',
   },
   {
     icono: Hammer,
@@ -100,9 +114,10 @@ export default function ElArbolito() {
                 </div>
               </div>
               <p className="text-zinc-400 text-base md:text-lg leading-relaxed mb-6">
-                Electricidad, herrería, diseño de infraestructura y construcción.
-                Puertas, techos, pérgolas, escaleras y estructuras metálicas hechas a
-                la medida para casas y negocios.
+                Electricidad, iluminación, herrería, diseño de infraestructura y
+                construcción. Puertas, techos, pérgolas, escaleras y estructuras
+                metálicas a la medida, y pintura para revivir tus puertas y tu
+                herrería.
               </p>
               <p className="inline-flex items-center gap-1.5 text-sm text-zinc-500 mb-8">
                 <MapPin className="w-4 h-4" />
@@ -137,7 +152,7 @@ export default function ElArbolito() {
       </header>
 
       <main className="container mx-auto px-4 pb-20">
-        <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4 mb-16">
+        <section className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 mb-16">
           {SERVICIOS.map((servicio) => (
             <article
               key={servicio.titulo}
