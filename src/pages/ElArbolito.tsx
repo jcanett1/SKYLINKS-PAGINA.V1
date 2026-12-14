@@ -9,6 +9,9 @@ import {
   ArrowLeft,
   Building2,
   DoorOpen,
+  Facebook,
+  Instagram,
+  Phone,
   Hammer,
   Lightbulb,
   PaintRoller,
@@ -20,6 +23,7 @@ import {
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import {
+  CONTACTO_EL_ARBOLITO,
   FILTROS_GALERIA,
   GALERIA_EL_ARBOLITO,
   enlaceWhatsApp,
@@ -119,6 +123,12 @@ export default function ElArbolito() {
                 metálicas a la medida, y pintura para revivir tus puertas y tu
                 herrería.
               </p>
+              <p className="text-zinc-400 leading-relaxed mb-6">
+                Cada trabajo se hace a la medida del lugar: se mide en sitio, se
+                fabrica la estructura o la puerta, se instala y se deja con su
+                acabado. Y si tu puerta o tu herrería ya se ve cansada, también la
+                revivimos con pintura para que vuelva a verse como nueva.
+              </p>
               <p className="inline-flex items-center gap-1.5 text-sm text-zinc-500 mb-8">
                 <MapPin className="w-4 h-4" />
                 Guaymas y San Carlos, Sonora
@@ -208,10 +218,72 @@ export default function ElArbolito() {
                   <span className="block text-[11px] font-mono uppercase tracking-wider text-lime mb-1.5">
                     {foto.categoria}
                   </span>
-                  <span className="block font-display font-bold text-white">{foto.titulo}</span>
+                  <span className="block font-display font-bold text-white mb-2">{foto.titulo}</span>
+                  <span className="block text-sm leading-relaxed text-zinc-400">
+                    {foto.descripcion}
+                  </span>
                 </span>
               </button>
             ))}
+          </div>
+        </section>
+
+        <section className="mb-8 rounded-3xl border border-white/10 bg-surface p-7 md:p-10">
+          <div className="flex flex-col gap-7 md:flex-row md:items-center">
+            <img
+              src="/socios/el-arbolito/logo-taller-el-arbolito.jpg"
+              alt="Logo de Taller El Arbolito"
+              className="h-28 w-28 shrink-0 rounded-full border-2 border-lime/60 object-cover"
+            />
+            <div className="flex-1">
+              <p className="text-[11px] font-mono uppercase tracking-wider text-lime mb-2">
+                Contáctanos
+              </p>
+              <h2 className="font-display font-extrabold text-2xl md:text-3xl text-white mb-2">
+                Taller El Arbolito
+              </h2>
+              <p className="text-zinc-400 leading-relaxed mb-6">
+                Cuéntanos qué necesitas —una puerta, un techo, luminarias o revivir
+                tu herrería con pintura— y te cotizamos. Atendemos en Guaymas y
+                San Carlos, Sonora.
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={`tel:+52${CONTACTO_EL_ARBOLITO.telefono}`}
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-lime/60 hover:text-lime"
+                >
+                  <Phone className="w-4 h-4" />
+                  {CONTACTO_EL_ARBOLITO.telefonoVisible}
+                </a>
+                <a
+                  href={cotizar}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-lime px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:-translate-y-0.5"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp
+                </a>
+                <a
+                  href={CONTACTO_EL_ARBOLITO.facebook}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-lime/60 hover:text-lime"
+                >
+                  <Facebook className="w-4 h-4" />
+                  Facebook
+                </a>
+                <a
+                  href={CONTACTO_EL_ARBOLITO.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-lime/60 hover:text-lime"
+                >
+                  <Instagram className="w-4 h-4" />
+                  Instagram
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -258,8 +330,13 @@ export default function ElArbolito() {
               alt={fotoAbierta.alt}
               className="max-h-[82vh] w-auto rounded-2xl object-contain"
             />
-            <figcaption className="mt-4 text-center text-sm text-zinc-300">
-              {fotoAbierta.titulo} · {fotoAbierta.categoria}
+            <figcaption className="mt-4 max-w-2xl text-center">
+              <span className="block font-display font-bold text-white">
+                {fotoAbierta.titulo} · {fotoAbierta.categoria}
+              </span>
+              <span className="mt-1 block text-sm leading-relaxed text-zinc-300">
+                {fotoAbierta.descripcion}
+              </span>
             </figcaption>
           </figure>
         </div>
