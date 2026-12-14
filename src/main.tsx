@@ -15,6 +15,8 @@ import PagoExitoso from './pages/PagoExitoso';
 import PagoCancelado from './pages/PagoCancelado';
 import NoticiasTecnologicas from './pages/NoticiasTecnologicas';
 import NoticiaDetalle from './pages/NoticiaDetalle';
+import NuestrosSocios from './pages/NuestrosSocios';
+import ElArbolito from './pages/ElArbolito';
 import { CartProvider } from './context/CartContext';
 import CartSidebar from './components/CartSidebar';
 
@@ -53,6 +55,8 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/automatizaciones-ia" element={<AutomatizacionesIA />} />
           <Route path="/noticias-tecnologicas" element={<NoticiasTecnologicas />} />
           <Route path="/noticias-tecnologicas/:slug" element={<NoticiaDetalle />} />
+          <Route path="/nuestros-socios" element={<NuestrosSocios />} />
+          <Route path="/nuestros-socios/el-arbolito" element={<ElArbolito />} />
           <Route path="/pago-exitoso" element={<PagoExitoso />} />
           <Route path="/pago-cancelado" element={<PagoCancelado />} />
         </Routes>

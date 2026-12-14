@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { TbDeviceCctv } from 'react-icons/tb';
 import { FaBell, FaServer, FaNetworkWired, FaWifi, FaHome } from 'react-icons/fa';
-import { Bot, Shield, ShoppingBag, TrendingUp, Menu, X, Newspaper } from 'lucide-react';
+import { Bot, Shield, ShoppingBag, TrendingUp, Menu, X, Newspaper, Users } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import LogoImage from './LogoImage';
 import { getExchangeRate } from '../lib/syscomApi';
@@ -17,6 +17,7 @@ const links = [
   { to: '/cyber-security', icon: <Shield className="w-4 h-4" />, label: 'Ciberseguridad' },
   { to: '/automatizaciones-ia', icon: <Bot className="w-4 h-4" />, label: 'IA' },
   { to: '/noticias-tecnologicas', icon: <Newspaper className="w-4 h-4" />, label: 'Noticias' },
+  { to: '/nuestros-socios', icon: <Users className="w-4 h-4" />, label: 'Socios' },
 ];
 
 export default function Navbar() {
@@ -25,7 +26,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
-  const isActive = (path: string) => location.pathname === path;
+  const isActive = (path: string) => location.pathname === path || location.pathname.startsWith(path + '/');
 
   useEffect(() => {
     const fetchRate = async () => {
