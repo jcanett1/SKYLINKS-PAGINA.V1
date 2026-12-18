@@ -1,4 +1,7 @@
-import { supabase, isSupabaseConfigured } from './supabase';
+import {
+  supabaseCotizador as supabase,
+  isCotizadorConfigured as isSupabaseConfigured,
+} from './supabaseCotizador';
 
 // ============================================================
 // Cotizador Skylinks: tipos, textos de plantilla y acceso a datos.

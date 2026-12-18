@@ -1,7 +1,10 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
 import { Link, Navigate, useLocation } from 'react-router-dom';
-import { supabase, isSupabaseConfigured } from '../lib/supabase';
+import {
+  supabaseCotizador as supabase,
+  isCotizadorConfigured as isSupabaseConfigured,
+} from '../lib/supabaseCotizador';
 import type { Perfil } from '../lib/cotizaciones';
 
 // ============================================================
