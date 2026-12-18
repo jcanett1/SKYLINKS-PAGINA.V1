@@ -1,4 +1,4 @@
-import { StrictMode, useEffect } from 'react';
+import { StrictMode, Suspense, lazy, useEffect } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import App from './App';
@@ -19,6 +19,23 @@ import NuestrosSocios from './pages/NuestrosSocios';
 import ElArbolito from './pages/ElArbolito';
 import { CartProvider } from './context/CartContext';
 import CartSidebar from './components/CartSidebar';
+import { AuthProvider, RutaProtegida } from './context/AuthContext';
+
+// Panel interno y vista pública de cotización: carga diferida para no
+// pesar en la página principal.
+const Login = lazy(() => import('./pages/Login'));
+const PanelCotizaciones = lazy(() => import('./pages/PanelCotizaciones'));
+const CotizacionEditor = lazy(() => import('./pages/CotizacionEditor'));
+const PanelUsuarios = lazy(() => import('./pages/PanelUsuarios'));
+const CotizacionPublica = lazy(() => import('./pages/CotizacionPublica'));
+
+function CargandoPagina() {
+  return (
+    <div className="min-h-screen bg-ink text-paper flex items-center justify-center">
+      <p className="text-muted text-sm font-mono uppercase tracking-wider">Cargando…</p>
+    </div>
+  );
+}
 
 function ScrollToHash() {
   const { pathname, hash } = useLocation();
@@ -41,6 +58,7 @@ createRoot(document.getElementById('root')!).render(
         '/SKYLINKS-PAGINA.V1/' en GitHub Pages. Sin esto, en Pages
         ninguna ruta coincide y la página queda en blanco. */}
     <Router basename={import.meta.env.BASE_URL}>
+      <AuthProvider>
       <CartProvider>
         <ScrollToHash />
         <Routes>
@@ -59,9 +77,68 @@ createRoot(document.getElementById('root')!).render(
           <Route path="/nuestros-socios/el-arbolito" element={<ElArbolito />} />
           <Route path="/pago-exitoso" element={<PagoExitoso />} />
           <Route path="/pago-cancelado" element={<PagoCancelado />} />
+          {/* Acceso interno y cotizador (admin / ejecutivo) */}
+          <Route
+            path="/login"
+            element={
+              <Suspense fallback={<CargandoPagina />}>
+                <Login />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/panel"
+            element={
+              <RutaProtegida>
+                <Suspense fallback={<CargandoPagina />}>
+                  <PanelCotizaciones />
+                </Suspense>
+              </RutaProtegida>
+            }
+          />
+          <Route
+            path="/panel/cotizaciones/nueva"
+            element={
+              <RutaProtegida>
+                <Suspense fallback={<CargandoPagina />}>
+                  <CotizacionEditor />
+                </Suspense>
+              </RutaProtegida>
+            }
+          />
+          <Route
+            path="/panel/cotizaciones/:id"
+            element={
+              <RutaProtegida>
+                <Suspense fallback={<CargandoPagina />}>
+                  <CotizacionEditor />
+                </Suspense>
+              </RutaProtegida>
+            }
+          />
+          <Route
+            path="/panel/usuarios"
+            element={
+              <RutaProtegida>
+                <Suspense fallback={<CargandoPagina />}>
+                  <PanelUsuarios />
+                </Suspense>
+              </RutaProtegida>
+            }
+          />
+          {/* Link privado del cliente, sin cuenta */}
+          <Route
+            path="/cotizacion/:token"
+            element={
+              <Suspense fallback={<CargandoPagina />}>
+                <CotizacionPublica />
+              </Suspense>
+            }
+          />
         </Routes>
         <CartSidebar />
       </CartProvider>
+      </AuthProvider>
     </Router>
   </StrictMode>
 );

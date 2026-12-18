@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { TbDeviceCctv } from 'react-icons/tb';
 import { FaBell, FaServer, FaNetworkWired, FaWifi, FaHome } from 'react-icons/fa';
-import { Bot, Shield, ShoppingBag, TrendingUp, Menu, X, Newspaper, Users } from 'lucide-react';
+import { Bot, Shield, ShoppingBag, TrendingUp, Menu, X, Newspaper, Users, Lock } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useAuth } from '../context/AuthContext';
 import LogoImage from './LogoImage';
 import { getExchangeRate } from '../lib/syscomApi';
 
@@ -22,6 +23,8 @@ const links = [
 
 export default function Navbar() {
   const { toggleCart, totalItems } = useCart();
+  const { session, perfil } = useAuth();
+  const accesoInterno = session && perfil?.activo ? { to: '/panel', label: 'Panel' } : { to: '/login', label: 'Acceso' };
   const [exchangeRate, setExchangeRate] = useState<string>('0.00');
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -83,6 +86,10 @@ export default function Navbar() {
               )}
             </button>
 
+            <Link to={accesoInterno.to} className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-white/10 bg-white/5 text-[11px] font-mono uppercase tracking-wider text-zinc-300 hover:text-cyan hover:border-cyan/40 transition-colors" title="Acceso interno">
+              <Lock className="w-3.5 h-3.5" /> {accesoInterno.label}
+            </Link>
+
             <button onClick={() => setOpen((o) => !o)} className="lg:hidden p-2 text-zinc-200" aria-label="menu">
               {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -99,6 +106,10 @@ export default function Navbar() {
                 <span className="text-xs font-medium">{l.label}</span>
               </Link>
             ))}
+            <Link to={accesoInterno.to} onClick={() => setOpen(false)} className="flex items-center gap-3 rounded-xl border px-4 py-3 transition-colors duration-200 border-white/10 bg-white/5 text-zinc-200 hover:text-cyan hover:border-cyan/40">
+              <span className="text-lg"><Lock className="w-4 h-4" /></span>
+              <span className="text-xs font-medium">{accesoInterno.label} interno</span>
+            </Link>
           </div>
         </div>
       )}
