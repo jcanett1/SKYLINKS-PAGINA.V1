@@ -60,12 +60,10 @@ export function nombreArchivoPdf(cotizacion: Cotizacion): string {
   return `Cotizacion_${cliente}_SkyLinks_${cotizacion.folio}.pdf`;
 }
 
-/** Descarga la foto y la pasa a dataURL. Si falla (CORS, red), devuelve null. */
-async function cargarImagen(url: string): Promise<string | null> {
-  if (!url) return null;
+async function descargarImagen(url: string): Promise<string | null> {
   try {
     const control = new AbortController();
-    const temporizador = setTimeout(() => control.abort(), 6000);
+    const temporizador = setTimeout(() => control.abort(), 8000);
     const respuesta = await fetch(url, { signal: control.signal, mode: 'cors' });
     clearTimeout(temporizador);
     if (!respuesta.ok) return null;
@@ -81,6 +79,24 @@ async function cargarImagen(url: string): Promise<string | null> {
   } catch {
     return null;
   }
+}
+
+/**
+ * Descarga la foto y la pasa a dataURL. Si falla, devuelve null.
+ * El servidor de imágenes de Syscom no manda cabeceras CORS, así que el
+ * fetch directo falla en el navegador; en ese caso se reintenta a través
+ * del proxy público de imágenes weserv.nl, que sí manda CORS y convierte
+ * a jpg. Solo viaja la URL pública de la foto del producto, sin
+ * credenciales ni datos del cliente.
+ */
+async function cargarImagen(url: string): Promise<string | null> {
+  if (!url) return null;
+  const normalizada = url.replace(/^http:\/\//i, 'https://');
+  const directa = await descargarImagen(normalizada);
+  if (directa) return directa;
+  const sinEsquema = normalizada.replace(/^https?:\/\//i, '');
+  const proxy = `https://images.weserv.nl/?url=${encodeURIComponent(sinEsquema)}&w=400&output=jpg`;
+  return descargarImagen(proxy);
 }
 
 export async function generarCotizacionPdf(
@@ -434,11 +450,15 @@ export async function generarCotizacionPdf(
 
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(7);
-  doc.setCharSpace(1.6);
+  const tituloMarcas = 'MARCAS ASOCIADAS & EQUIPAMIENTO HOMOLOGADO';
+  const espacioTitulo = 1.6;
+  doc.setCharSpace(espacioTitulo);
   doc.setTextColor(...GRIS_TEXTO);
-  doc.text('MARCAS ASOCIADAS & EQUIPAMIENTO HOMOLOGADO', ANCHO_PAGINA / 2, y, {
-    align: 'center',
-  });
+  // align:'center' de jsPDF no toma en cuenta el charSpace y el título
+  // quedaba pegado a la derecha; se centra calculando el ancho real.
+  const anchoTitulo =
+    doc.getTextWidth(tituloMarcas) + espacioTitulo * (tituloMarcas.length - 1);
+  doc.text(tituloMarcas, (ANCHO_PAGINA - anchoTitulo) / 2, y);
   doc.setCharSpace(0);
   y += 6;
 
